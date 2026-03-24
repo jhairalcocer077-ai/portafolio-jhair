@@ -1,0 +1,181 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #5b5959;
+  border-bottom: 1px solid #e5e5e5;
+  flex-wrap: wrap;
+}
+
+/* IZQUIERDA */
+.izquierda {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.titulo{
+  text-align: center;
+}
+
+
+/* LOGO */
+.imagen {
+  width: 150px;
+  height: auto;
+}
+
+/* BUSCADOR */
+.buscador__buscar {
+  width: 350px;
+  padding: 10px 20px;
+  border-radius: 50px;
+  border: 1px solid #ddd;
+  outline: none;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.buscador__buscar:focus {
+  border-color: #aaa;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+/* NAV */
+.navegacion {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navegacion a,
+.navegacion__boton {
+  text-decoration: none;
+  color: #f2ebeb;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* GRID LIBROS */
+#libros,
+#guardados {
+  display: grid;
+  grid-template-columns: repeat(6, 180px);
+  justify-content: center;
+  gap: 25px;
+  padding: 30px;
+}
+
+/* TARJETA */
+.libro {
+  position: relative;
+  width: 180px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.libro img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.libro p {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #333;
+}
+
+/* ICONO */
+.libro span {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 20px;
+  background: white;
+  border-radius: 50%;
+  padding: 5px;
+  cursor: pointer;
+}
+
+/* PAGINACIÓN */
+#paginacion {
+  text-align: center;
+  margin: 25px 0;
+}
+
+#paginacion button {
+  margin: 5px;
+  padding: 8px 14px;
+  border: none;
+  background: #eee;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* TABLET */
+@media (max-width: 1024px) {
+  #libros,
+  #guardados {
+    grid-template-columns: repeat(4, 160px);
+  }
+
+  .buscador__buscar {
+    width: 250px;
+  }
+
+  .imagen {
+    width: 120px;
+  }
+}
+
+/* CELULAR */
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .izquierda {
+    flex-direction: column;
+  }
+
+  .buscador__buscar {
+    width: 90%;
+  }
+
+  .navegacion {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  #libros,
+  #guardados {
+    grid-template-columns: repeat(2, 140px);
+    gap: 15px;
+  }
+
+  .libro {
+    width: 140px;
+  }
+
+  .libro img {
+    height: 200px;
+  }
+}
